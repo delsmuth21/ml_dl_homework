@@ -1,0 +1,28 @@
+{
+  "records": [
+    {
+      "latitude": 51.51,
+      "longitude": -0.12,
+      "accommodates": 2,
+      "bathrooms": 1,
+      "bedrooms": 1,
+      "beds": 1,
+      "minimum_nights": 2,
+      "neighbourhood_cleansed": "Westminster",
+      "property_type": "Entire rental unit",
+      "room_type": "Entire home/apt"
+    },
+    {
+      "latitude": 51.54,
+      "longitude": -0.08,
+      "accommodates": 1,
+      "bathrooms": 1,
+      "bedrooms": 1,
+      "beds": 1,
+      "minimum_nights": 1,
+      "neighbourhood_cleansed": "Hackney",
+      "property_type": "Private room in rental unit",
+      "room_type": "Private room"
+    }
+  ]
+}

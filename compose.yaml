@@ -4,7 +4,7 @@ services:
       context: .
       dockerfile: docker/Dockerfile.train
     env_file:
-      - .env
+      - ${TRAIN_ENV_FILE:-.env}
     environment:
       MODEL_DIR: /artifacts
     volumes:

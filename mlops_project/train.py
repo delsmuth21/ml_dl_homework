@@ -18,8 +18,8 @@ from .modeling import load_pipeline, make_pipeline, regression_metrics, save_pip
 def train(settings: Settings, client=None):
     settings.validate_training()
     raw = read_s3_csv(settings, client=client)
-    X, y, data_report = prepare_data(raw, settings)
-    X_train, X_test, y_train, y_test = split_data(X, y, settings)
+    X, y, groups, data_report = prepare_data(raw, settings)
+    X_train, X_test, y_train, y_test = split_data(X, y, groups, settings)
     pipeline = make_pipeline(settings)
     pipeline.fit(X_train, y_train)
     prediction = pipeline.predict(X_test)
@@ -31,6 +31,13 @@ def train(settings: Settings, client=None):
         "train_rows": len(X_train), "test_rows": len(X_test),
         "random_state": settings.random_state,
         "test_size": settings.test_size,
+        "split": {
+            "method": "GroupShuffleSplit",
+            "group_column": settings.group_column,
+            "train_listings": int(groups.loc[X_train.index].nunique()),
+            "test_listings": int(groups.loc[X_test.index].nunique()),
+            "overlapping_listings": len(set(groups.loc[X_train.index]) & set(groups.loc[X_test.index])),
+        },
         "model_parameters": {
             "n_estimators": settings.n_estimators,
             "max_depth": settings.max_depth,

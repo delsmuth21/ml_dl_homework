@@ -1,0 +1,62 @@
+{
+  "created_at_utc": "2026-12-06T19:15:30.419744+00:00",
+  "source": {
+    "bucket": "mlops26-course-bucket",
+    "key": "prepared/listings.csv",
+    "etag": "\"be9f1191ef1a61a9de7c71cad8c9d766\"",
+    "version_id": null
+  },
+  "data": {
+    "input_rows": 20151,
+    "duplicate_rows_removed": 960,
+    "invalid_targets_removed": 0,
+    "usable_rows": 19191,
+    "feature_columns": [
+      "latitude",
+      "longitude",
+      "accommodates",
+      "bathrooms",
+      "bedrooms",
+      "beds",
+      "minimum_nights",
+      "neighbourhood_cleansed",
+      "property_type",
+      "room_type"
+    ],
+    "target_column": "price",
+    "group_column": "listing_id",
+    "unique_listings": 8986
+  },
+  "train_rows": 15352,
+  "test_rows": 3839,
+  "random_state": 42,
+  "test_size": 0.2,
+  "split": {
+    "method": "GroupShuffleSplit",
+    "group_column": "listing_id",
+    "train_listings": 7188,
+    "test_listings": 1798,
+    "overlapping_listings": 0
+  },
+  "model_parameters": {
+    "n_estimators": 150,
+    "max_depth": 16,
+    "min_samples_leaf": 2
+  },
+  "model": {
+    "mae": 107.04308163615944,
+    "rmse": 392.5082090449075,
+    "r2": 0.12635853328338198
+  },
+  "baseline": {
+    "mae": 149.54553790049494,
+    "rmse": 426.09388214311605,
+    "r2": -0.02954740498901587
+  },
+  "versions": {
+    "python": "3.12.16",
+    "sklearn": "1.8.0",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5"
+  }
+}
