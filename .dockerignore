@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ipynb_checkpoints
+data
+artifacts
+*.pkl
+*.ipynb
+*.pem
+*.key
+.aws
