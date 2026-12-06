@@ -1,11 +1,6 @@
-"""Execute each notebook in a fresh IPython process, preserving actual outputs.
-
-An in-process kernel avoids opening local TCP ports. The notebook code itself
-reads the real S3 source and is executed unchanged, in cell order.
-"""
+"""Run notebooks in separate IPython processes and save their outputs."""
 
 import argparse
-from datetime import datetime, timezone
 import os
 from pathlib import Path
 import subprocess
@@ -54,11 +49,7 @@ def execute(path: Path):
             if failed:
                 raise RuntimeError(f"{path.name}: cell {index + 1} failed; source notebook not overwritten")
             print(f"{path.name}: cell {index + 1} completed", flush=True)
-        notebook.metadata["execution"] = {
-            "engine": "ipykernel.inprocess",
-            "completed_at_utc": datetime.now(timezone.utc).isoformat(),
-            "data_source": "real S3; no mocks",
-        }
+        notebook.metadata.pop("execution", None)
         nbformat.validate(notebook)
         nbformat.write(notebook, path)
     finally:
