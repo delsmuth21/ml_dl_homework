@@ -1,0 +1,148 @@
+{
+  "shape": [
+    20151,
+    13
+  ],
+  "source": {
+    "bucket": "mlops26-course-bucket",
+    "key": "prepared/listings.csv",
+    "etag": "\"be9f1191ef1a61a9de7c71cad8c9d766\"",
+    "version_id": null
+  },
+  "dtypes": {
+    "listing_id": "int64",
+    "snapshot_date": "object",
+    "latitude": "float64",
+    "longitude": "float64",
+    "accommodates": "int64",
+    "bathrooms": "float64",
+    "bedrooms": "float64",
+    "beds": "float64",
+    "minimum_nights": "float64",
+    "neighbourhood_cleansed": "object",
+    "property_type": "object",
+    "room_type": "object",
+    "price": "float64"
+  },
+  "nulls": {
+    "listing_id": 0,
+    "snapshot_date": 0,
+    "latitude": 0,
+    "longitude": 0,
+    "accommodates": 0,
+    "bathrooms": 31,
+    "bedrooms": 1548,
+    "beds": 682,
+    "minimum_nights": 40,
+    "neighbourhood_cleansed": 0,
+    "property_type": 0,
+    "room_type": 0,
+    "price": 0
+  },
+  "dates": {
+    "2026-03-21": 5997,
+    "2026-06-19": 7193,
+    "2026-09-17": 6961
+  },
+  "unique_listing_ids": 8986,
+  "duplicated_listing_rows": 11165,
+  "exact_duplicates": 960,
+  "price_summary": {
+    "count": 20151.0,
+    "mean": 250.96635898962828,
+    "std": 484.70397727865287,
+    "min": 4.32,
+    "1%": 36.0,
+    "5%": 51.67,
+    "25%": 99.55,
+    "50%": 174.0,
+    "75%": 286.0,
+    "90%": 461.0,
+    "95%": 637.165,
+    "99%": 1200.825,
+    "99.9%": 5705.550000000007,
+    "max": 23686.0
+  },
+  "price_nonpositive": 0,
+  "categories": {
+    "neighbourhood_cleansed": {
+      "nunique": 33,
+      "most_common": {
+        "Westminster": 2818,
+        "Kensington and Chelsea": 1598,
+        "Camden": 1508,
+        "Tower Hamlets": 1216,
+        "Southwark": 995,
+        "Lambeth": 963,
+        "Hammersmith and Fulham": 957,
+        "Wandsworth": 891,
+        "Hackney": 873,
+        "Islington": 851,
+        "Brent": 677,
+        "Ealing": 595,
+        "Lewisham": 561,
+        "Barnet": 509,
+        "Newham": 506
+      }
+    },
+    "property_type": {
+      "nunique": 57,
+      "most_common": {
+        "Entire rental unit": 8853,
+        "Private room in home": 2360,
+        "Private room in rental unit": 2245,
+        "Entire home": 1958,
+        "Entire condo": 1836,
+        "Private room in condo": 613,
+        "Entire serviced apartment": 595,
+        "Room in hotel": 393,
+        "Private room in townhouse": 225,
+        "Entire townhouse": 202,
+        "Private room in bed and breakfast": 149,
+        "Private room in guesthouse": 82,
+        "Entire guesthouse": 69,
+        "Private room in guest suite": 69,
+        "Entire loft": 53
+      }
+    },
+    "room_type": {
+      "nunique": 4,
+      "most_common": {
+        "Entire home/apt": 13763,
+        "Private room": 6291,
+        "Shared room": 56,
+        "Hotel room": 41
+      }
+    }
+  },
+  "numeric_ranges": {
+    "latitude": [
+      51.30665,
+      51.67877212234024
+    ],
+    "longitude": [
+      -0.49676,
+      0.2363899773155076
+    ],
+    "accommodates": [
+      1.0,
+      16.0
+    ],
+    "bathrooms": [
+      0.0,
+      12.5
+    ],
+    "bedrooms": [
+      0.0,
+      15.0
+    ],
+    "beds": [
+      0.0,
+      24.0
+    ],
+    "minimum_nights": [
+      1.0,
+      365.0
+    ]
+  }
+}
