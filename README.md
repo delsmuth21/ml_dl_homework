@@ -220,24 +220,3 @@ python -m pytest tests -q
 
 Обучение на данных курса и запрос к полученной модели проверены отдельно.
 Результаты проверок: `reports/validation.json`.
-
-## Работа с Git
-
-Каждая часть добавлена отдельной веткой и Pull Request в `main`:
-
-1. [Структура проекта](https://github.com/delsmuth21/ml_dl_homework/pull/1).
-2. [Загрузка данных и обучение](https://github.com/delsmuth21/ml_dl_homework/pull/2).
-3. [Pipeline и pickle](https://github.com/delsmuth21/ml_dl_homework/pull/3).
-4. [Batch-контейнер](https://github.com/delsmuth21/ml_dl_homework/pull/4).
-5. [API и Compose](https://github.com/delsmuth21/ml_dl_homework/pull/5).
-
-Дополнительно: [проверка Docker](https://github.com/delsmuth21/ml_dl_homework/pull/6)
-и [результаты обучения](https://github.com/delsmuth21/ml_dl_homework/pull/7).
-
-## Документация
-
-- [boto3 get_object](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3/client/get_object.html)
-- [GroupShuffleSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupShuffleSplit.html)
-- [ColumnTransformer](https://scikit-learn.org/stable/modules/generated/sklearn.compose.ColumnTransformer.html)
-- [FastAPI lifespan](https://fastapi.tiangolo.com/advanced/events/)
-- [Порядок запуска Docker Compose](https://docs.docker.com/compose/how-tos/startup-order/)
