@@ -31,11 +31,12 @@ def prepare():
     with destination.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=columns)
         writer.writeheader()
+        request_records = []
         for listing in range(60):
             rooms = rng.randint(1, 4)
             latitude, longitude = 51.45 + rng.random() * 0.1, -0.2 + rng.random() * 0.15
             for month, multiplier in ((3, 1.0), (6, 1.05), (9, 1.1)):
-                writer.writerow({
+                row = {
                     "listing_id": listing + 1, "snapshot_date": f"2026-{month:02d}-15",
                     "latitude": latitude, "longitude": longitude, "accommodates": rooms * 2,
                     "bathrooms": 1, "bedrooms": "" if listing % 11 == 0 else rooms,
@@ -43,7 +44,17 @@ def prepare():
                     "neighbourhood_cleansed": "Westminster" if listing % 2 else "Hackney",
                     "property_type": "Entire rental unit", "room_type": "Entire home/apt",
                     "price": round((60 + rooms * 35 + rng.random() * 10) * multiplier, 2),
-                })
+                }
+                writer.writerow(row)
+                if listing in (0, 1) and month == 3:
+                    request_records.append({
+                        name: (None if value == "" else value)
+                        for name, value in row.items()
+                        if name not in {"listing_id", "snapshot_date", "price"}
+                    })
+    (ROOT / ".smoke-s3/request.json").write_text(
+        json.dumps({"records": request_records}), encoding="utf-8"
+    )
     # This file is separate from the user's real .env and contains only fake keys.
     env = "\n".join([
         "AWS_ACCESS_KEY_ID=testing", "AWS_SECRET_ACCESS_KEY=testing",
@@ -92,7 +103,7 @@ def verify():
     compose("exec", "-T", "api", "python", "-c",
             "from pathlib import Path; assert Path('/artifacts/model.pkl').is_file()")
 
-    request = json.loads((ROOT / "examples/request.json").read_text())
+    request = json.loads((ROOT / ".smoke-s3/request.json").read_text())
     response = http_json("/predict", request)
     assert len(response["predictions"]) == len(request["records"])
     assert all(math.isfinite(v) for v in response["predictions"])

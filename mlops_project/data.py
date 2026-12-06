@@ -4,7 +4,7 @@ import boto3
 from botocore.config import Config
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import GroupShuffleSplit
 
 from .config import Settings
 
@@ -14,7 +14,8 @@ def read_s3_csv(settings: Settings, client=None) -> pd.DataFrame:
     if client is None:
         client = boto3.client(
             "s3", endpoint_url=settings.endpoint_url, region_name=settings.region,
-            config=Config(signature_version="s3v4", connect_timeout=15, read_timeout=120,
+            config=Config(signature_version="s3v4", s3={"addressing_style": "path"},
+                          connect_timeout=15, read_timeout=120,
                           retries={"max_attempts": 3, "mode": "standard"}),
         )
     response = client.get_object(Bucket=settings.bucket, Key=settings.key)
@@ -37,17 +38,20 @@ def read_s3_csv(settings: Settings, client=None) -> pd.DataFrame:
 def prepare_data(frame: pd.DataFrame, settings: Settings):
     """No learned preprocessing is performed here. The target must be numeric."""
     settings.validate_training()
-    columns = [*settings.feature_columns, settings.target_column]
+    columns = [*settings.feature_columns, settings.target_column, settings.group_column]
     missing = sorted(set(columns) - set(frame.columns))
     if missing:
         raise ValueError(f"Columns absent from the CSV: {missing}")
-    # Remove identical modelling rows before splitting to avoid exact copies
-    # appearing in both train and test. Group/time splitting is reviewed with data.
-    data = frame.loc[:, columns].drop_duplicates().copy()
+    # Keep different snapshots of one listing, but remove exact source-row copies.
+    # Splitting by listing_id below keeps all snapshots of an object together.
+    data = frame.drop_duplicates().copy()
     target = pd.to_numeric(data[settings.target_column], errors="coerce")
-    valid = target.notna() & np.isfinite(target)
+    valid = target.notna() & np.isfinite(target) & (target > 0)
+    if data[settings.group_column].isna().any():
+        raise ValueError("Listing identifiers must not be missing.")
     X = data.loc[valid, list(settings.feature_columns)].reset_index(drop=True)
     y = target.loc[valid].astype(float).reset_index(drop=True)
+    groups = data.loc[valid, settings.group_column].astype(str).reset_index(drop=True)
     if len(y) < 10 or y.nunique() < 2:
         raise ValueError("Need at least 10 valid rows and a non-constant numeric target.")
     report = {
@@ -57,13 +61,23 @@ def prepare_data(frame: pd.DataFrame, settings: Settings):
         "usable_rows": len(X),
         "feature_columns": list(settings.feature_columns),
         "target_column": settings.target_column,
+        "group_column": settings.group_column,
+        "unique_listings": int(groups.nunique()),
     }
-    return X, y, report
+    return X, y, groups, report
 
 
-def split_data(X, y, settings: Settings):
-    result = train_test_split(X, y, test_size=settings.test_size,
-                              random_state=settings.random_state)
+def split_data(X, y, groups, settings: Settings):
+    if len(X) != len(y) or len(X) != len(groups):
+        raise ValueError("X, y and groups must have the same number of rows.")
+    if groups.nunique() < 2:
+        raise ValueError("Need at least two distinct listing identifiers.")
+    splitter = GroupShuffleSplit(n_splits=1, test_size=settings.test_size,
+                                 random_state=settings.random_state)
+    train_index, test_index = next(splitter.split(X, y, groups))
+    if set(groups.iloc[train_index]) & set(groups.iloc[test_index]):
+        raise AssertionError("Listing leakage between train and test.")
+    result = X.iloc[train_index], X.iloc[test_index], y.iloc[train_index], y.iloc[test_index]
     if len(result[0]) < 2 or len(result[1]) < 2:
         raise ValueError("Both train and test must contain at least two rows.")
     return result
