@@ -17,3 +17,4 @@ artifacts/
 *.key
 .aws/
 .DS_Store
+.smoke-s3/

@@ -1,0 +1,5 @@
+# Extra host route only for the synthetic S3 smoke check on a Linux runner.
+services:
+  train:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

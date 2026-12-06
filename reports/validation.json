@@ -1,0 +1,39 @@
+{
+  "course_data_read_via_boto3": true,
+  "notebooks": {
+    "01_training.ipynb": {
+      "executed_code_cells": 7,
+      "errors": 0
+    },
+    "02_pipeline.ipynb": {
+      "executed_code_cells": 7,
+      "errors": 0
+    }
+  },
+  "pytest": {
+    "passed": 20,
+    "failed": 0,
+    "mode": "offline synthetic fixtures"
+  },
+  "pickle_prediction_match": true,
+  "real_model_api": {
+    "http_status": 200,
+    "prediction_count": 2
+  },
+  "group_overlap": 0,
+  "docker": {
+    "status": "passed",
+    "data": "synthetic fixture only",
+    "run_id": 47692215899,
+    "code_commit": "0417cfd9d24c741d9d10558221cb02880414504e",
+    "run_url": "https://github.com/delsmuth21/ml_dl_homework/actions/runs/47692215899",
+    "both_images_built": true,
+    "train_exit_code": 0,
+    "model_in_shared_volume": true,
+    "api_volume_read_only": true,
+    "health_http_status": 200,
+    "predict_http_status": 200,
+    "prediction_count": 2,
+    "invalid_request_http_status": 422
+  }
+}

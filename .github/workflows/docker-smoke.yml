@@ -1,0 +1,65 @@
+name: Docker smoke check
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/docker-smoke.yml
+      - compose.yaml
+      - docker/**
+      - mlops_project/**
+      - requirements.txt
+      - scripts/docker_smoke.py
+      - tests/compose.smoke.yaml
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/docker-smoke.yml
+      - compose.yaml
+      - docker/**
+      - mlops_project/**
+      - requirements.txt
+      - scripts/docker_smoke.py
+      - tests/compose.smoke.yaml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      COMPOSE_PROJECT_NAME: mlops-smoke-${{ github.run_id }}
+      TRAIN_ENV_FILE: .env.smoke
+      API_PORT: "18000"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Prepare synthetic CSV and fake credentials
+        run: python3 scripts/docker_smoke.py prepare
+
+      - name: Start temporary S3-compatible file endpoint
+        run: |
+          python3 -m http.server 9009 --bind 0.0.0.0 --directory .smoke-s3 > /tmp/mlops-s3.log 2>&1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:9009/smoke-bucket/prepared/listings.csv --output /dev/null
+
+      - name: Build both images and start training followed by API
+        run: docker compose -f compose.yaml -f tests/compose.smoke.yaml up --build --detach
+
+      - name: Verify completed training, shared volume and HTTP predictions
+        run: python3 scripts/docker_smoke.py verify
+
+      - name: Show container state and logs
+        if: always()
+        run: |
+          docker compose -f compose.yaml -f tests/compose.smoke.yaml ps --all
+          docker compose -f compose.yaml -f tests/compose.smoke.yaml logs
+
+      - name: Remove this run's test containers and volume
+        if: always()
+        run: docker compose -f compose.yaml -f tests/compose.smoke.yaml down --volumes
