@@ -12,3 +12,4 @@ artifacts
 *.pem
 *.key
 .aws
+.smoke-s3
