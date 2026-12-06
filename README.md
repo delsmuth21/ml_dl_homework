@@ -54,8 +54,8 @@ MAE снизилась на **28,42%** относительно baseline. Ред
 по-прежнему дают крупные ошибки; модель объясняет ограниченную долю вариации цены.
 Для будущих периодов нужна отдельная временная проверка.
 
-Оба ноутбука выполнены последовательно с настоящим чтением S3 и содержат выводы.
-Точные метрики, параметры, версии и ETag источника: `reports/metrics.json`.
+Таблицы, графики и выводы сохранены в ноутбуках.
+Метрики, параметры модели и версия исходных данных: `reports/metrics.json`.
 
 ## Структура
 
@@ -72,8 +72,8 @@ MAE снизилась на **28,42%** относительно baseline. Ред
 | `docker/Dockerfile.api` | Отдельный образ API |
 | `compose.yaml` | `train`, `api`, общий named volume, порядок запуска |
 | `examples/request.json` | Готовый JSON с двумя вымышленными объектами |
-| `reports/` | Реальные результаты и описание исходного набора |
-| `tests/test_core.py` | Быстрые проверки без реального S3 и полного обучения |
+| `reports/` | Метрики и описание выборки |
+| `tests/test_core.py` | Тесты подготовки данных, Pipeline и API |
 
 ## Быстрый запуск Docker
 
@@ -145,8 +145,8 @@ curl.exe -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/jso
 {"predictions": [620.9479647879, 117.4431370108]}
 ```
 
-Числа могут незначительно отличаться из-за численной точности, а при обновлении
-объекта S3 — из-за новых данных. Точный пример: `reports/api_example_response.json`.
+Пример ответа сохранён в `reports/api_example_response.json`.
+При обновлении данных в S3 прогнозы изменятся.
 
 Дополнительный пример из тестовой выборки, созданный самим обучением:
 
@@ -206,29 +206,33 @@ python -m pip install -r requirements-dev.txt
 python -m pytest tests -q
 ```
 
-20 тестов проверяют S3 через Stubber, очистку, отсутствие пересечения объявлений,
-обучение преобразований только на train, сериализацию, пропуски, неизвестные
-категории и FastAPI TestClient. Они не требуют S3-ключей или работающего Docker.
-Дополнительно API проверен с моделью, обученной на настоящем CSV.
+Все 20 тестов проходят. Они проверяют чтение S3 через Stubber, очистку,
+разбиение по объявлениям, предобработку, pickle и ответы API.
+Для запуска тестов ключи S3 и Docker не нужны.
 
-[Проверка Docker в GitHub Actions прошла успешно](https://github.com/delsmuth21/ml_dl_homework/actions/runs/47692215899).
-В ней оба образа собираются с нуля, `train` завершается с кодом 0, а API
-загружает `model.pkl` из общего volume, доступного ему только для чтения.
-Проверены `/health`, два прогноза через `POST /predict` и HTTP 422 для
-неполного запроса. Для этой проверки создаётся синтетический CSV с той же
-схемой и временный HTTP endpoint, через который `boto3` читает объект.
-Ключи и наблюдения курса в CI не используются. Чтение настоящего S3,
-обучение и инференс на данных курса проверены отдельно при выполнении ноутбуков
-и batch-скрипта. Результаты всех проверок: `reports/validation.json`.
+[Docker-проверка в GitHub Actions](https://github.com/delsmuth21/ml_dl_homework/actions/runs/47692215899)
+собирает оба образа и запускает Compose на синтетическом CSV:
+
+- `train` сохраняет модель в volume и завершается с кодом 0;
+- API загружает модель из volume, подключённого только для чтения;
+- `/health` и `POST /predict` возвращают HTTP 200;
+- неполный запрос получает HTTP 422.
+
+Обучение на данных курса и запрос к полученной модели проверены отдельно.
+Результаты проверок: `reports/validation.json`.
 
 ## Работа с Git
 
-Части ДЗ1 добавлены в `main` отдельными Pull Request:
-структура, обучение, Pipeline, Docker Batch, Docker API.
-В [PR #7](https://github.com/delsmuth21/ml_dl_homework/pull/7) добавлены
-выполненные ноутбуки и результаты на данных курса, в
-[PR #6](https://github.com/delsmuth21/ml_dl_homework/pull/6) — проверка Docker.
-История веток и слияний сохранена.
+Каждая часть добавлена отдельной веткой и Pull Request в `main`:
+
+1. [Структура проекта](https://github.com/delsmuth21/ml_dl_homework/pull/1).
+2. [Загрузка данных и обучение](https://github.com/delsmuth21/ml_dl_homework/pull/2).
+3. [Pipeline и pickle](https://github.com/delsmuth21/ml_dl_homework/pull/3).
+4. [Batch-контейнер](https://github.com/delsmuth21/ml_dl_homework/pull/4).
+5. [API и Compose](https://github.com/delsmuth21/ml_dl_homework/pull/5).
+
+Дополнительно: [проверка Docker](https://github.com/delsmuth21/ml_dl_homework/pull/6)
+и [результаты обучения](https://github.com/delsmuth21/ml_dl_homework/pull/7).
 
 ## Документация
 
