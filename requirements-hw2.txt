@@ -1,2 +1,3 @@
 -r requirements-notebooks.txt
 mlflow==3.18.2
+-r requirements-app.txt

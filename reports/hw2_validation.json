@@ -1,0 +1,32 @@
+{
+  "mlflow": {
+    "notebook": "03_mlflow.ipynb",
+    "executed_code_cells": 8,
+    "completed_runs": 2,
+    "source": {
+      "bucket": "mlops26-course-bucket",
+      "key": "prepared/listings.csv",
+      "etag": "\"be9f1191ef1a61a9de7c71cad8c9d766\"",
+      "version_id": null
+    },
+    "model_reload_predictions_match": true,
+    "group_overlap": 0
+  },
+  "pytest": {
+    "passed": 49,
+    "failed": 0,
+    "external_network_disabled": true
+  },
+  "streamlit": {
+    "demo_rows": [
+      600,
+      450
+    ],
+    "distribution_charts": 2,
+    "demo_apptest": "passed",
+    "csv_upload_without_labels": "passed",
+    "csv_upload_with_labels": "passed",
+    "invalid_csv_error_message": "passed"
+  },
+  "ci_workflow": ".github/workflows/tests.yml"
+}
