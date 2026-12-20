@@ -1,12 +1,8 @@
-"""Offline verification only. Synthetic observations are NOT course results."""
+"""Tests for S3, preprocessing, serialization and the prediction API."""
 
 from io import BytesIO
 import json
 from pathlib import Path
-import pickle
-import sys
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import boto3
 from botocore.response import StreamingBody
@@ -22,25 +18,6 @@ from mlops_project.config import Settings
 from mlops_project.data import prepare_data, read_s3_csv, split_data
 from mlops_project.modeling import make_pipeline, save_pipeline, load_pipeline
 from mlops_project.train import train
-
-
-@pytest.fixture
-def frame():
-    rng = np.random.default_rng(42)
-    area = rng.uniform(20, 120, 80)
-    result = pd.DataFrame({'area':area, 'rooms':rng.integers(1,5,80),
-                           'district':rng.choice(['north','south','centre'],80)})
-    result['listing_id'] = np.repeat(np.arange(40), 2)
-    result['price'] = 100 + 4*result.area + 30*result.rooms + rng.normal(0,3,80)
-    result.loc[[1,4,8], 'area'] = np.nan
-    result.loc[[2,5], 'district'] = None
-    return result
-
-
-@pytest.fixture
-def settings(tmp_path):
-    return Settings(target_column='price', feature_columns=('area','rooms','district'),
-                    n_estimators=8, max_depth=5, model_dir=tmp_path)
 
 
 def s3_client():
