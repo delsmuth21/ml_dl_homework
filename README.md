@@ -232,6 +232,11 @@ python -m pytest tests -q
 в fixtures, данные создаются в памяти, а модели содержат только 8 деревьев.
 Дополнительно проверяется, что API загружает модель один раз и не вызывает fit.
 
+Workflow `.github/workflows/tests.yml` запускается при каждом push и pull request.
+Он устанавливает Python 3.12, зависимости и выполняет pytest. S3-секреты,
+MLflow-сервер, Docker и полное обучение для этой проверки не нужны.
+[Запуски тестов в GitHub Actions](https://github.com/delsmuth21/ml_dl_homework/actions/workflows/tests.yml).
+
 [Docker-проверка в GitHub Actions](https://github.com/delsmuth21/ml_dl_homework/actions/runs/47692215899)
 собирает оба образа и запускает Compose на синтетическом CSV:
 
