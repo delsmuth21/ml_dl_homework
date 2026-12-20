@@ -1,6 +1,7 @@
 # MLOps: прогноз цены объявления о жилье
 
 ДЗ1: чтение S3, обучение регрессии, sklearn Pipeline, batch-контейнер и FastAPI-контейнер с общим volume.
+ДЗ2: учёт экспериментов, тестирование, CI и анализ предсказаний.
 
 ## Данные и задача
 
@@ -63,6 +64,7 @@ MAE снизилась на **28,42%** относительно baseline. Ред
 | --- | --- |
 | `01_training.ipynb` | Исследование данных, разбиение, baseline и обучение |
 | `02_pipeline.ipynb` | Pipeline, pickle, проверка загрузки и инференс |
+| `03_mlflow.ipynb` | Два эксперимента MLflow, сравнение метрик и загрузка моделей |
 | `mlops_project/config.py` | Настройки из окружения и готовые параметры задачи |
 | `mlops_project/data.py` | S3, очистка и групповое разбиение |
 | `mlops_project/modeling.py` | Предобработка, модель, метрики, pickle |
@@ -198,6 +200,24 @@ python -m uvicorn mlops_project.api:app --host 127.0.0.1 --port 8000
 Артефакты создаются в `artifacts/`: `model.pkl`, `metrics.json`,
 `test_predictions.csv`, `example_request.json`. Модель и исходный CSV
 не хранятся в Git. Используйте только model.pkl, созданный этим проектом.
+
+## Эксперименты MLflow
+
+```bash
+python -m pip install -r requirements-hw2.txt
+python -m pip install --no-deps -e .
+python -m jupyterlab
+```
+
+Откройте `03_mlflow.ipynb` и выполните все ячейки. Ноутбук читает S3,
+обучает два Pipeline с разными параметрами, записывает метрики и модели в MLflow,
+затем выводит сравнение через `mlflow.search_runs()` и проверяет загрузку моделей.
+
+SQLite-база и модели создаются в `.mlflow/`; сервер MLflow не нужен.
+Итоги сохраняются в `reports/mlflow_comparison.csv` и `.json`.
+CSV с прогнозами двух моделей создаются в `artifacts/hw2/`.
+Эти CSV можно использовать для анализа предсказаний; строки в них относятся
+к одной тестовой выборке, поэтому это сравнение моделей, а не временной сдвиг данных.
 
 ## Проверки
 

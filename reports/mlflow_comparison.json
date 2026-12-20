@@ -1,0 +1,76 @@
+{
+  "source": {
+    "bucket": "mlops26-course-bucket",
+    "key": "prepared/listings.csv",
+    "etag": "\"be9f1191ef1a61a9de7c71cad8c9d766\"",
+    "version_id": null
+  },
+  "data": {
+    "input_rows": 20151,
+    "duplicate_rows_removed": 960,
+    "invalid_targets_removed": 0,
+    "usable_rows": 19191,
+    "feature_columns": [
+      "latitude",
+      "longitude",
+      "accommodates",
+      "bathrooms",
+      "bedrooms",
+      "beds",
+      "minimum_nights",
+      "neighbourhood_cleansed",
+      "property_type",
+      "room_type"
+    ],
+    "target_column": "price",
+    "group_column": "listing_id",
+    "unique_listings": 8986
+  },
+  "train_rows": 15352,
+  "test_rows": 3839,
+  "group_overlap": 0,
+  "experiment": "housing-price-hw2",
+  "runs": [
+    {
+      "name": "rf_reference",
+      "run_id": "8d81eba867d04848ad19ba1dd25643d8",
+      "model_uri": "models:/m-f671fc0cefeb43b38e3813f5492cc2ff",
+      "parameters": {
+        "n_estimators": 150,
+        "max_depth": 16,
+        "min_samples_leaf": 2,
+        "random_state": 42,
+        "test_size": 0.2
+      },
+      "metrics": {
+        "mae": 107.04308163615946,
+        "rmse": 392.5082090449075,
+        "r2": 0.12635853328338198
+      }
+    },
+    {
+      "name": "rf_regularized",
+      "run_id": "bbf94499843e42eda491839a329f4762",
+      "model_uri": "models:/m-f7f2eeea941342a9ab258fbb0832eefe",
+      "parameters": {
+        "n_estimators": 100,
+        "max_depth": 10,
+        "min_samples_leaf": 4,
+        "random_state": 42,
+        "test_size": 0.2
+      },
+      "metrics": {
+        "mae": 109.43470858285393,
+        "rmse": 408.9655730522224,
+        "r2": 0.051561332295066875
+      }
+    }
+  ],
+  "models_reloaded": true,
+  "versions": {
+    "mlflow": "3.18.2",
+    "scikit-learn": "1.8.0",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5"
+  }
+}

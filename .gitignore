@@ -18,3 +18,9 @@ artifacts/
 .aws/
 .DS_Store
 .smoke-s3/
+.mlflow/
+mlruns/
+mlartifacts/
+mlflow.db*
+.coverage
+htmlcov/

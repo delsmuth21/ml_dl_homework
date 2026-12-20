@@ -13,3 +13,7 @@ artifacts
 *.key
 .aws
 .smoke-s3
+.mlflow
+mlruns
+mlartifacts
+mlflow.db*
